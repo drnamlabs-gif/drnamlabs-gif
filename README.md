@@ -1,33 +1,25 @@
 ## Nam H. Le, Ph.D.
 
-Applied machine-learning researcher, postdoctoral fellow at the University of Vermont (with Josh Bongard and Michael Levin).
-I build machine learning that has to work on real data: language and vision-language models trained and fine-tuned
-end to end, evolutionary and genetic-programming search for trading signals (alphas) in quantitative trading, and AI
-for science on cell images, living tissue and robots. I report a trivial baseline next to every result, because the
-baseline is often what the model learned.
+Applied machine-learning researcher and engineer. Postdoctoral fellow at the University of Vermont (with Josh Bongard
+and Michael Levin), and founder of [BunnyQuant](https://bunnyquant.com). I lead projects end to end: frame the problem,
+build the data pipeline, train the model, evaluate it against a baseline that never sees the question, and ship it.
 
-**Areas:** machine learning · LLMs and VLMs · alpha search and quant trading · AI for science · evolutionary search
+**Areas:** LLMs and VLMs · time series and quant trading · AI for science · evolutionary search
 
 **Website:** [drnamlabs.com](https://drnamlabs.com) · **Publications:** [drnamlabs.com/publications](https://drnamlabs.com/publications) · **ORCID:** [0000-0002-6862-9257](https://orcid.org/0000-0002-6862-9257)
 
-### Selected projects
+### Projects
 
-| Project | What it does | Result |
+Each project has its own page: my role, what I built, the result next to its baseline, and the code where it is public.
+
+| Project | What it is | Code |
 | --- | --- | --- |
-| [paint-by-words](https://github.com/drnamlabs-gif/paint-by-words) | Ask a public Cell Painting archive (RxRx3-core, 222,601 wells) for a phenotype in plain English; get a compound, a dose and the evidence. | A request-blind toxicity baseline scored 0.833 against the model's 0.842. Rebuilding the task around that control raised the margin about tenfold. |
-| [cellbio-gpt](https://github.com/drnamlabs-gif/cellbio-gpt) | A 40.5M-parameter language model built from scratch: tokenizer, pretraining on 3.2M PubMed abstracts, SFT, DPO, then GRPO with a tissue simulator as the reward. | 0.772 on an exam sealed before training, against 0.602 for a hosted frontier model used zero-shot. |
-| [gpt-morph](https://github.com/drnamlabs-gif/gpt-morph) | A LoRA-tuned 1.5B model compiles a text description into a robot body; evolution finds body and gait in MuJoCo. A tuned 3B VLM names the behaviour from frames. | VLM: 87% on unseen bodies against 2% for the base model. Pre-written physics tests caught six simulator exploits. |
-| [devoformer](https://github.com/drnamlabs-gif/devoformer) | Symbolic regression with a grammar as the genome and a pretrained transformer as development. | Code, weights, results and technical report. |
+| [**ZapGPT: language to biological intervention**](projects/zapgpt.md) | Language-model agents that turn a plain-English goal into an intervention on cells, tissue and biobots. Lead; ICLR 2027 submission; provisional patent. | Protected (patent); public sub-project [paint-by-words](https://github.com/drnamlabs-gif/paint-by-words) |
+| [**GPT-Morph: language to robots**](projects/gpt-morph.md) | A LoRA-tuned 1.5B model compiles a sentence into a design spec; evolution finds body and gait together in MuJoCo; pre-written rules check the result. | [gpt-morph](https://github.com/drnamlabs-gif/gpt-morph) |
+| [**CellBio-GPT: an LLM built from scratch**](projects/cellbio-gpt.md) | 40.5M-parameter model, every stage written in PyTorch: tokenizer, pretraining, SFT, DPO, GRPO with a tissue simulator as the reward. | [cellbio-gpt](https://github.com/drnamlabs-gif/cellbio-gpt) |
+| [**BunnyQuant: market analytics platform**](projects/bunnyquant.md) | Founder, full stack. Live data pipelines, volatility, tail-risk and regime models, web app and native iPhone apps, run in production for paying subscribers. | [bunnyquant-ios](https://github.com/drnamlabs-gif/bunnyquant-ios) · [bunnyquantvn-ios](https://github.com/drnamlabs-gif/bunnyquantvn-ios) |
+| [**LLMs trained on their own output**](projects/llm-lineages.md) | Model collapse in lineages of language models, a parameter-free model that predicts it, and the theory of when post-training can work. | [rogers-model-collapse](https://github.com/drnamlabs-gif/rogers-model-collapse) · [self-referential-attention](https://github.com/drnamlabs-gif/self-referential-attention) |
+| [**Machine discovery of laws**](projects/law-discovery.md) | A transformer learns the grammar of a field at a date; a search ranks candidate laws by how short they are in it (finds Planck 1900). DevoFormer for symbolic regression. | [devoformer](https://github.com/drnamlabs-gif/devoformer) · [relocating-nonlinearity-data](https://github.com/drnamlabs-gif/relocating-nonlinearity-data) |
+| [**Evolution and learning (research)**](projects/evolution-and-learning.md) | Simulations of how evolution, individual learning and social learning interact. Ph.D. line and its follow-ups. | [forces-at-hand](https://github.com/drnamlabs-gif/forces-at-hand) · [two-laws](https://github.com/drnamlabs-gif/two-laws) · [more](projects/evolution-and-learning.md) |
 
-### Code for papers
-
-- **Model collapse as Rogers' paradox** ([rogers-model-collapse](https://github.com/drnamlabs-gif/rogers-model-collapse)). Lineages of language models trained on their own output; a transmission chain with no free parameter predicts rare-knowledge loss. arXiv:2611.06022.
-- **Self-referential attention** ([self-referential-attention](https://github.com/drnamlabs-gif/self-referential-attention)). Modern Hopfield networks and real BERT attention heads that rewrite their own memories drift to the average.
-- **Relocating nonlinearity** ([relocating-nonlinearity-data](https://github.com/drnamlabs-gif/relocating-nonlinearity-data)). How a downstream learner changes what genetic programming has to evolve. arXiv:2610.09347.
-- More: [forces-at-hand](https://github.com/drnamlabs-gif/forces-at-hand) · [two-laws](https://github.com/drnamlabs-gif/two-laws) · [phenotype-first-evolution](https://github.com/drnamlabs-gif/phenotype-first-evolution) · [oddworld](https://github.com/drnamlabs-gif/oddworld) · [vitanova](https://github.com/drnamlabs-gif/vitanova)
-
-### Also built
-
-[BunnyQuant](https://bunnyquant.com), a market-analytics and trading platform with live data pipelines (crypto, CME futures, US and Vietnamese equities), probabilistic volatility, tail-risk and regime models, and native iPhone apps ([bunnyquant-ios](https://github.com/drnamlabs-gif/bunnyquant-ios)), run in production for paying subscribers. I trade its models live and publish every fill at [bunnyquant.com/journal](https://bunnyquant.com/journal).
-
-**Stack:** Python, PyTorch, Hugging Face, LoRA, DPO/GRPO, MuJoCo, scikit-learn, SLURM/HPC, Swift.
+**Stack:** Python, PyTorch, Hugging Face, LoRA, SFT/DPO/GRPO, MuJoCo, scikit-learn, SQL, SLURM/HPC, Swift/SwiftUI.
