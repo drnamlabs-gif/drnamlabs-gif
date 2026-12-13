@@ -43,4 +43,4 @@ Code, weights, results and technical report are public.
 ### [relocating-nonlinearity-data](https://github.com/drnamlabs-gif/relocating-nonlinearity-data): what genetic programming has to evolve
 
 How a downstream learner changes what genetic programming must evolve. [arXiv:2610.09347](https://arxiv.org/abs/2610.09347),
-in revision at Swarm and Evolutionary Computation.
+accepted in Swarm and Evolutionary Computation (in press).
